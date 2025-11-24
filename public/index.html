@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clima Paraguay – ESPN Style</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Buscador discreto arriba -->
+  <header class="city-search">
+    <div class="city-search-inner">
+      <input id="cityInput" type="text" placeholder="Buscar ciudad en Paraguay..." />
+      <button id="cityBtn" type="button">OK</button>
+    </div>
+  </header>
+
+  <!-- Top bar estilo canal deportivo -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-mark">CLIMA</span>
+      <span class="brand-sub">PARAGUAY REPORT</span>
+    </div>
+    <div class="brand-tag">powered by Open‑Meteo</div>
+  </header>
+
+  <main class="page">
+    <!-- HERO PRINCIPAL -->
+    <section class="hero-card" id="heroCard">
+      <!-- capas de FX -->
+      <div class="hero-fx hero-fx-clouds"></div>
+      <div class="hero-fx hero-fx-rain"></div>
+      <div class="hero-fx hero-fx-flash"></div>
+
+      <div class="hero-main">
+        <div class="hero-left">
+          <h1 id="cityName">Asunción</h1>
+          <p class="hero-status" id="conditionLabel">Cargando clima...</p>
+          <p class="hero-meta" id="heroMeta"></p>
+        </div>
+        <div class="hero-temp">
+          <span id="currentTemp">--</span><span class="hero-temp-unit">°C</span>
+        </div>
+      </div>
+
+      <div class="hero-chips">
+        <div class="chip">
+          <span class="chip-label">Sensación</span>
+          <span class="chip-value" id="feelsLike">-- °C</span>
+        </div>
+        <div class="chip">
+          <span class="chip-label">Viento</span>
+          <span class="chip-value" id="wind">-- km/h</span>
+        </div>
+        <div class="chip">
+          <span class="chip-label">Humedad</span>
+          <span class="chip-value" id="humidity">-- %</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRONÓSTICO -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Pronóstico próximos días</h2>
+        <span class="panel-note" id="updatedAt">Actualizando...</span>
+      </div>
+      <div class="forecast-strip" id="forecastStrip">
+        <!-- cards generadas por JS -->
+      </div>
+    </section>
+
+    <!-- DETALLE DE HOY -->
+    <section class="panel secondary">
+      <div class="panel-header">
+        <h2>Detalle de hoy</h2>
+      </div>
+      <div class="today-grid">
+        <div class="stat">
+          <span class="stat-label">Máxima hoy</span>
+          <span class="stat-value" id="todayMax">-- °C</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Mínima hoy</span>
+          <span class="stat-value" id="todayMin">-- °C</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">% lluvia hoy</span>
+          <span class="stat-value" id="todayRain">-- %</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Zona horaria</span>
+          <span class="stat-value" id="timezone">--</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAPA WINDY HEATMAP -->
+    <section class="panel map-panel">
+      <div class="panel-header">
+        <h2>Mapa satelital de temperatura</h2>
+        <span class="panel-note">Fuente: windy.com</span>
+      </div>
+      <div class="map-wrapper">
+        <iframe
+          id="windyMap"
+          width="100%"
+          height="380"
+          frameborder="0"
+          src="https://embed.windy.com/embed2.html?lat=-25.28&lon=-57.64&zoom=6&overlay=temp&metricTemp=C&metricWind=km/h">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- PANEL DE ERROR -->
+    <section class="panel error-panel hidden" id="errorPanel">
+      <p class="error-text" id="errorText">
+        No pudimos traer los datos ahora mismo. Verificá tu conexión o probá recargar la página.
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
